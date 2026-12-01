@@ -1,0 +1,96 @@
+# Seed Workload of the frontend `next` release line. Apply it with next.yaml.
+#
+# A line gets its own Workload, and the build only replaces the image of an
+# existing one. Without this seed the line's first build creates a Workload
+# with just an image: no endpoint, env or dependencies, and the web-application
+# type refuses to render it ("must have at least one HTTP" endpoint). This is
+# the main line's Workload (as live) with the line as owner. Builds of the
+# line keep it current from here; the image below is the first one.
+apiVersion: openchoreo.dev/v1alpha1
+kind: Workload
+metadata:
+  name: frontend-next-c0c939de-workload
+  namespace: boutique
+spec:
+  container:
+    env:
+    - key: DISABLE_PROFILER
+      value: '1'
+    - key: PORT
+      value: '8080'
+    - key: SHOPPING_ASSISTANT_SERVICE_ADDR
+      value: "-"
+    - key: CYMBAL_BRANDING
+      value: 'false'
+    - key: FRONTEND_MESSAGE
+      value: Welcome to the Microservices Demo!
+    - key: ENABLE_ASSISTANT
+      value: 'false'
+    - key: COLLECTOR_SERVICE_ADDR
+      value: opentelemetry-collector.openchoreo-observability-plane:4317
+    - key: ENABLE_TRACING
+      value: '1'
+    - key: OTEL_SERVICE_NAME
+      value: frontend
+    image: host.k3d.internal:10082/boutique-storefront-frontend:v1-next-b51f9e99
+  dependencies:
+    endpoints:
+    - component: ad
+      envBindings:
+        address: AD_SERVICE_ADDR
+      name: grpc
+      project: merchandising
+      visibility: namespace
+    - component: cart
+      envBindings:
+        address: CART_SERVICE_ADDR
+      name: grpc
+      project: storefront
+      visibility: project
+    - component: checkout
+      envBindings:
+        address: CHECKOUT_SERVICE_ADDR
+      name: grpc
+      project: storefront
+      visibility: project
+    - component: currency
+      envBindings:
+        address: CURRENCY_SERVICE_ADDR
+      name: grpc
+      project: storefront
+      visibility: project
+    - component: payment
+      envBindings:
+        address: PAYMENT_SERVICE_ADDR
+      name: grpc
+      project: storefront
+      visibility: project
+    - component: recommendation
+      envBindings:
+        address: RECOMMENDATION_SERVICE_ADDR
+      name: grpc
+      project: merchandising
+      visibility: namespace
+    - component: shipping
+      envBindings:
+        address: SHIPPING_SERVICE_ADDR
+      name: grpc
+      project: storefront
+      visibility: project
+    - component: productcatalog
+      envBindings:
+        address: PRODUCT_CATALOG_SERVICE_ADDR
+      name: grpc
+      project: storefront
+      visibility: project
+  endpoints:
+    http:
+      port: 8080
+      protocol: HTTP
+      type: HTTP
+      visibility:
+      - external
+  owner:
+    componentName: frontend
+    projectName: storefront
+    releaseLine: next

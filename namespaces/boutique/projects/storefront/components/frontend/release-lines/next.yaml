@@ -1,0 +1,22 @@
+# The frontend's `next` release line (OpenChoreo 1.4): the storefront built from
+# the release-lines-next branch, which adds a "Preview: next release line" ribbon,
+# running next to the main line in development and staging-us. It inherits
+# everything else from the component, including autoDeploy and the
+# kgateway-api-management trait (line-safe in the showroom since 1.4).
+#
+# Public names: storefront-next-<env>.readonly.demo.openchoreo.wso2.com, published
+# by openchoreo-distributions read-only-setup/scripts/48-public-endpoints.sh.
+apiVersion: openchoreo.dev/v1alpha1
+kind: ReleaseLine
+metadata:
+  name: next
+  namespace: boutique
+spec:
+  owner:
+    projectName: storefront
+    componentName: frontend
+  workflow:
+    parameters:
+      repository:
+        revision:
+          branch: "release-lines-next"
