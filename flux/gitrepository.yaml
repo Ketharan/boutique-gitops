@@ -1,10 +1,12 @@
 # Demo branch for CS Enablement Session #03 (2026-12-10). Flux follows THIS
-# branch, not main: the showroom's hand-applied main stays as it is, and the
-# live PRs during the session are opened against cs-03-gitops.
+# branch on Ketharan's copy of the repo, not openchoreo-playground main: the
+# showroom's hand-applied main stays as it is, and the live PRs during the
+# session are opened against cs-03-gitops here.
 #
-# The repo is private, so `secretRef` names a basic-auth Secret in flux-system
-# (username: git, password: a fine-grained PAT, Contents: read-only, this repo).
-# Drop `secretRef` if the repo is made public.
+# The repo is public, so no secretRef. If it is ever made private, add
+#   secretRef: {name: boutique-gitops-ro}
+# under spec and create a basic-auth Secret of that name in flux-system
+# holding a read-only GitHub token for this repo.
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: GitRepository
 metadata:
@@ -12,8 +14,6 @@ metadata:
   namespace: flux-system
 spec:
   interval: 1m
-  url: https://github.com/openchoreo-playground/boutique-gitops
+  url: https://github.com/Ketharan/boutique-gitops
   ref:
     branch: cs-03-gitops
-  secretRef:
-    name: boutique-gitops-ro

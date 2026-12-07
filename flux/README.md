@@ -13,7 +13,7 @@ installer.
 
 | Change | Why |
 |---|---|
-| `gitrepository.yaml` points at `openchoreo-playground/boutique-gitops`, branch `cs-03-gitops`, with `secretRef: boutique-gitops-ro` | the repo is private; the demo PRs land on this branch, not `main` |
+| `gitrepository.yaml` points at `Ketharan/boutique-gitops` (public; same history as the playground repo up to `5ebb1cf`), branch `cs-03-gitops`, no `secretRef` | the playground repo is private and has no forks; the demo PRs land on this branch, not `main` |
 | `storefront/components/frontend/release-lines/` moved under `pending/` | the VM runs OpenChoreo **1.3.3**; `ReleaseLine` exists only from 1.4.0-m.3, and one unknown kind leaves the whole `boutique-projects` Kustomization not Ready |
 
 Everything else is `main` as of `915037d`.
@@ -38,12 +38,10 @@ images running on the VM"). Then suspend the build driver for the session window
 it is `boutique-build-driver` in `boutique-ops`; check its kind on the VM) so it does not reopen
 the diff.
 
-**1. Install Flux** (v2.10.1, 2026-11-20) and the read token:
+**1. Install Flux** (v2.10.1, 2026-11-20). The repo is public, so no read token is needed:
 
 ```bash
 kubectl apply -f https://github.com/fluxcd/flux2/releases/download/v2.10.1/install.yaml
-kubectl -n flux-system create secret generic boutique-gitops-ro \
-  --from-literal=username=git --from-literal=password='<fine-grained PAT, Contents: read-only, this repo>'
 ```
 
 **2. Apply this directory and watch it go Ready:**
