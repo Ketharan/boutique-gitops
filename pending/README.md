@@ -3,7 +3,7 @@
 No Flux Kustomization points at this directory, and `kubectl apply -R -f namespaces/` does not
 reach it. Everything here is structurally complete and blocked on something that is **not
 configuration**: either an image that does not exist yet, or a ClusterTrait that is not installed
-on any cluster.
+on any cluster, or a kind the cluster's OpenChoreo version does not serve.
 
 They live here rather than in `namespaces/` because the alternative is worse. A component with a
 `REPLACE-ME` image still lands in its project's release and crash-loops in every bound
@@ -16,6 +16,7 @@ the cluster only runs what can actually run.
 | Scaffold | Blocked on |
 |---|---|
 | `merchandising/components/shoppingassistant/` | (a) a forked image — upstream v0.10.5 publishes **no** `shoppingassistantservice` image, verified against `release/kubernetes-manifests.yaml` at that tag; (b) the `ai-llm-routing` ClusterTrait, which ships with the AI gateway module, not OpenChoreo 1.3.1; (c) the open fork-vs-simpler-NL-search decision (`GCP-DEMO-IMPLEMENTATION.md` 0.2) |
+| `storefront/components/frontend/release-lines/` | OpenChoreo **1.4.0-m.3**: `ReleaseLine` and `Workload.spec.owner.releaseLine` do not exist on the 1.3.3 that the showroom VM runs, and one unknown kind blocks the whole `boutique-projects` Kustomization. Parked here on branch `cs-03-gitops` (2026-12-07); still applied on `main`. Move back with `git mv` once the VM is on 1.4. |
 
 Neither AI trait exists in `openchoreo/openchoreo@v1.3.1` (`install/`, `samples/` — checked).
 `AI-GATEWAY-INSTALL-PLAN.md` in the task directory is still *"Nothing applied. Awaiting
