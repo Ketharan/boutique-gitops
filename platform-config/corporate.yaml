@@ -1,4 +1,4 @@
-# Platform config for the quality-engineering org unit.
+# Platform config for the corporate org unit (renamed from quality-engineering on 2026-12-08).
 #
 # Five Environments with the SAME names and the SAME cluster planes as boutique's,
 # as separate objects, because the API offers no cross-namespace Environment
@@ -11,7 +11,7 @@ apiVersion: openchoreo.dev/v1alpha1
 kind: Environment
 metadata:
   name: development
-  namespace: quality-engineering
+  namespace: corporate
   labels:
     openchoreo.dev/name: development
   annotations:
@@ -28,7 +28,7 @@ apiVersion: openchoreo.dev/v1alpha1
 kind: Environment
 metadata:
   name: staging-eu
-  namespace: quality-engineering
+  namespace: corporate
   labels:
     openchoreo.dev/name: staging-eu
   annotations:
@@ -45,7 +45,7 @@ apiVersion: openchoreo.dev/v1alpha1
 kind: Environment
 metadata:
   name: staging-us
-  namespace: quality-engineering
+  namespace: corporate
   labels:
     openchoreo.dev/name: staging-us
   annotations:
@@ -62,7 +62,7 @@ apiVersion: openchoreo.dev/v1alpha1
 kind: Environment
 metadata:
   name: production-eu
-  namespace: quality-engineering
+  namespace: corporate
   labels:
     openchoreo.dev/name: production-eu
   annotations:
@@ -79,7 +79,7 @@ apiVersion: openchoreo.dev/v1alpha1
 kind: Environment
 metadata:
   name: production-us
-  namespace: quality-engineering
+  namespace: corporate
   labels:
     openchoreo.dev/name: production-us
   annotations:
@@ -97,10 +97,10 @@ spec:
 apiVersion: openchoreo.dev/v1alpha1
 kind: DeploymentPipeline
 metadata:
-  name: quality-engineering
-  namespace: quality-engineering
+  name: corporate
+  namespace: corporate
   annotations:
-    openchoreo.dev/display-name: Quality Engineering delivery
+    openchoreo.dev/display-name: Corporate delivery
     openchoreo.dev/description: Development, a gate per region, then two independent regional productions
 spec:
   promotionPaths:

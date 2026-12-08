@@ -3,13 +3,13 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: quality-engineering-projects
+  name: corporate-projects
   namespace: flux-system
 spec:
   interval: 5m
-  path: ./namespaces/quality-engineering/projects
+  path: ./namespaces/corporate/projects
   prune: true
-  targetNamespace: quality-engineering
+  targetNamespace: corporate
   sourceRef:
     kind: GitRepository
     name: boutique-gitops

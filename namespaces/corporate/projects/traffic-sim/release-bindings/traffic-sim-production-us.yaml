@@ -9,12 +9,12 @@
 apiVersion: openchoreo.dev/v1alpha1
 kind: ProjectReleaseBinding
 metadata:
-  name: traffic-sim-development
-  namespace: quality-engineering
+  name: traffic-sim-production-us
+  namespace: corporate
   labels:
     openchoreo.dev/project: traffic-sim
-    openchoreo.dev/environment: development
+    openchoreo.dev/environment: production-us
 spec:
   owner:
     projectName: traffic-sim
-  environment: development
+  environment: production-us
