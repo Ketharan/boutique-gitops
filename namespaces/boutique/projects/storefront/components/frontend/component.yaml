@@ -47,7 +47,7 @@ spec:
   #
   # THE LIMIT IS DELIBERATELY TEN TIMES THE MODULE DEFAULT, AND IT IS LINKED TO
   # THE TRAFFIC SIMULATOR. The module defaults to 60 tokens per 60s, i.e. 60
-  # requests a minute. The simulator in the quality-engineering org unit runs
+  # requests a minute. The simulator in the corporate org unit runs
   # five Locust users against this endpoint, which alone sits around that figure
   # before a single real visitor arrives. At the default, the estate would throttle
   # its own demo traffic: the shopper journey would show 429s and the cell-diagram

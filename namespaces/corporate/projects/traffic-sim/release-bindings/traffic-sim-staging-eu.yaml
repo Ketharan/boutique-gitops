@@ -10,7 +10,7 @@ apiVersion: openchoreo.dev/v1alpha1
 kind: ProjectReleaseBinding
 metadata:
   name: traffic-sim-staging-eu
-  namespace: quality-engineering
+  namespace: corporate
   labels:
     openchoreo.dev/project: traffic-sim
     openchoreo.dev/environment: staging-eu

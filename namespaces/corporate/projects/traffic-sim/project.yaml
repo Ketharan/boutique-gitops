@@ -2,7 +2,7 @@ apiVersion: openchoreo.dev/v1alpha1
 kind: Project
 metadata:
   name: traffic-sim
-  namespace: quality-engineering
+  namespace: corporate
   labels:
     openchoreo.dev/name: traffic-sim
   annotations:
@@ -30,7 +30,7 @@ metadata:
     openchoreo.dev/description: Synthetic shoppers, so the estate is never idle
 spec:
   deploymentPipelineRef:
-    name: quality-engineering
+    name: corporate
   type:
     kind: ClusterProjectType
     name: default

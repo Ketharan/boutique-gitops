@@ -2,7 +2,7 @@
 
 Five objects: one `GitRepository` and four `Kustomization`s, applied in a `dependsOn` chain
 (`boutique-namespaces` → `boutique-platform-config` → `boutique-projects` +
-`quality-engineering-projects`). Ordering matters: a binding that names an Environment that does
+`corporate-projects`). Ordering matters: a binding that names an Environment that does
 not exist yet does not resolve. The top-level README ("Applying it") explains the split with the
 installer.
 
@@ -29,7 +29,7 @@ bootstrap tags; builds on the VM will have written other tags into the Workloads
 revert them with a Ready result. Before step 2:
 
 ```bash
-kubectl diff -R -f namespaces/boutique/ ; kubectl diff -R -f namespaces/quality-engineering/   # expect image diffs only
+kubectl diff -R -f namespaces/boutique/ ; kubectl diff -R -f namespaces/corporate/   # expect image diffs only
 kubectl get workloads -A -o custom-columns='NS:.metadata.namespace,NAME:.metadata.name,IMAGE:.spec.container.image'
 ```
 
@@ -68,7 +68,7 @@ images flap), or suspend the two project Kustomizations:
 
 ```bash
 kubectl -n flux-system patch kustomization boutique-projects -p '{"spec":{"suspend":true}}' --type=merge
-kubectl -n flux-system patch kustomization quality-engineering-projects -p '{"spec":{"suspend":true}}' --type=merge
+kubectl -n flux-system patch kustomization corporate-projects -p '{"spec":{"suspend":true}}' --type=merge
 ```
 
 Merging this branch into `main` is a separate decision: it carries the image pins and the

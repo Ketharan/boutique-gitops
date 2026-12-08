@@ -5,7 +5,7 @@ cross-project dependencies, laid out for Flux CD and promoted through **five env
 two regions**. Phase 1 of `GCP-DEMO-IMPLEMENTATION.md`, plus the topology decided in
 `subtasks/demo_artifact_prep/DEPLOYMENT-ARCHITECTURE.md`.
 
-`boutique` holds the storefront estate. `quality-engineering` holds the traffic simulator that
+`boutique` holds the storefront estate. `corporate` holds the traffic simulator that
 drives it, as a department in its own right rather than a project of the estate it loads.
 
 Four projects are live. The fifth (`insights`) and one component of `merchandising`
@@ -62,7 +62,7 @@ release is live where** — deployed versions are cluster state.
 | `storefront` | frontend, checkout, productcatalog, cart, currency, payment, shipping, **redis** | The purchase path. Both hubs and everything they call repeatedly stay together. |
 | `merchandising` | ad, recommendation | Called only by `frontend`. |
 | `notifications` | email | Called only by `checkout`. |
-| `traffic-sim` | loadgenerator | Keeps the estate from being idle. Lives in the **`quality-engineering`** org unit, not `boutique`. |
+| `traffic-sim` | loadgenerator | Keeps the estate from being idle. Lives in the **`corporate`** org unit, not `boutique`. |
 | `insights` | business-portal, insights-api | Reads across storefront and merchandising, so no single domain owns it. **Scaffolded in `pending/`.** |
 
 The split minimises boundary crossings rather than maximising domain purity. A storefront /
@@ -196,7 +196,7 @@ Environment, which cascades to everything bound to it.
 Its own org unit is also how the showroom models them (`growth`, `platform`), and it is where the
 scenario's users and teams belong.
 
-`quality-engineering` is the second, holding the traffic simulator. It carries **its own five
+`corporate` is the second, holding the traffic simulator. It carries **its own five
 `Environment` objects and its own `DeploymentPipeline`**, with the same names and the same
 cluster planes as `boutique`'s. That is not duplication for its own sake: there is no
 cross-namespace reference available. `ProjectReleaseBinding.spec.environment` is a bare name with
@@ -215,7 +215,7 @@ kubectl apply -f flux/
 ```
 
 Ordering is handled, and it matters: `boutique-namespaces` -> `boutique-platform-config` ->
-`boutique-projects` and `quality-engineering-projects`. The two projects Kustomizations are
+`boutique-projects` and `corporate-projects`. The two projects Kustomizations are
 separate because each org unit's tree is applied into its own namespace, so one `path` and one
 `targetNamespace` cannot cover both.
 
@@ -239,7 +239,7 @@ exist yet does not resolve, so the environments have to land first.
 kubectl apply -k namespaces/                          # both org-unit namespaces
 kubectl apply -k platform-config/                     # environments + pipelines, both sets
 kubectl apply -R -f namespaces/boutique/
-kubectl apply -R -f namespaces/quality-engineering/
+kubectl apply -R -f namespaces/corporate/
 ```
 
 `-k` rather than `-R -f` for `platform-config/`, because that directory carries a
@@ -247,7 +247,7 @@ kubectl apply -R -f namespaces/quality-engineering/
 
 **Run the steps in that order, and do not start at step 2.** `platform-config/` holds both org
 units' environments and pipelines, so applying it on its own fails with
-`namespaces "quality-engineering" not found` until the namespaces exist. The failure is
+`namespaces "corporate" not found` until the namespaces exist. The failure is
 all-or-nothing, so nothing partial is created and a re-run after step 1 succeeds — but it looks
 like a repository defect and is not one. Under Flux the same ordering is enforced by the
 `dependsOn` chain and the question never arises; it is only a hand-run partial apply that can

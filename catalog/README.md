@@ -31,12 +31,12 @@ directory, which matters because this repository is public and meant to be clone
 | Merchandising Team | `merchandising` | project merchandising and its components (ad, recommendation; shoppingassistant when it lands) |
 | Notifications | `notifications` | project notifications and its email component |
 | Insights | `insights` | project insights and its 2 components (not yet applied: pending/) |
-| Traffic Simulator | `traffic-sim` | project traffic-sim and its loadgenerator component, in the quality-engineering org unit |
+| Traffic Simulator | `traffic-sim` | project traffic-sim and its loadgenerator component, in the corporate org unit |
 
 ## Two things that look like faults and are not
 
 **Two of the five teams have nothing to own yet.** `Insights` is still scaffolded in `pending/`
-and `Traffic Simulator` lives in the `quality-engineering` org unit, which is complete in this
+and `Traffic Simulator` lives in the `corporate` org unit, which is complete in this
 repository but not yet applied to the cluster. Their people can be authored now; they will
 simply have nothing attached until those land.
 

@@ -2,7 +2,7 @@ apiVersion: openchoreo.dev/v1alpha1
 kind: Component
 metadata:
   name: loadgenerator
-  namespace: quality-engineering
+  namespace: corporate
 spec:
   owner:
     projectName: traffic-sim

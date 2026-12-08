@@ -2,7 +2,7 @@ apiVersion: openchoreo.dev/v1alpha1
 kind: Workload
 metadata:
   name: loadgenerator-workload
-  namespace: quality-engineering
+  namespace: corporate
 spec:
   owner:
     componentName: loadgenerator
