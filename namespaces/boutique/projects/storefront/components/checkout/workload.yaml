@@ -38,7 +38,7 @@ spec:
       envBindings:
         address: EMAIL_SERVICE_ADDR
     - project: storefront
-      component: currencies
+      component: currency
       name: grpc
       visibility: project
       envBindings:
