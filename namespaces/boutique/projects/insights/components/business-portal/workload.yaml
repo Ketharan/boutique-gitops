@@ -25,7 +25,7 @@ spec:
       envBindings:
         address: INSIGHTS_API_ADDR
   container:
-    image: registry.openchoreo-workflow-plane:5000/boutique-insights-business-portal:v1-9a583e55
+    image: host.k3d.internal:10082/boutique-insights-business-portal:v1-3676cf0d
     env:
     - key: PORT
       value: '8080'
