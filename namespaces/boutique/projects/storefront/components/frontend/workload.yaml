@@ -93,6 +93,6 @@ spec:
     - key: CYMBAL_BRANDING
       value: 'false'
     - key: FRONTEND_MESSAGE
-      value: Welcome to the Microservices Demo!
+      value: Shipped through Git · CS Enablement #03
     - key: ENABLE_ASSISTANT
       value: 'false'
