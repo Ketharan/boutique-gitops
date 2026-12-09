@@ -1,0 +1,20 @@
+apiVersion: openchoreo.dev/v1alpha1
+kind: Workload
+metadata:
+  name: promotions-workload
+  namespace: boutique
+spec:
+  owner:
+    componentName: promotions
+    projectName: storefront
+  endpoints:
+    http:
+      type: HTTP
+      port: 8080
+      visibility:
+      - external
+  container:
+    image: hashicorp/http-echo:1.0.0
+    args:
+    - -listen=:8080
+    - '-text={"service":"promotions","store":"Online Boutique","currency":"USD","active":[{"code":"WINTER10","description":"10% off all outerwear","validUntil":"2026-12-31"},{"code":"FREESHIP50","description":"Free shipping on orders over $50","validUntil":"2027-01-15"}]}'
