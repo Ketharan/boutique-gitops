@@ -13,6 +13,38 @@ spec:
       port: 8080
       visibility:
       - external
+      schema:
+        type: openapi
+        content: |
+          openapi: 3.0.3
+          info:
+            title: Promotions API
+            version: v1
+            description: Active promotion codes for the Online Boutique storefront.
+          paths:
+            /promotions:
+              get:
+                summary: List active promotions
+                operationId: listPromotions
+                responses:
+                  '200':
+                    description: The active promotion catalogue.
+                    content:
+                      application/json:
+                        schema:
+                          type: object
+                          properties:
+                            service: {type: string}
+                            store: {type: string}
+                            currency: {type: string}
+                            active:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  code: {type: string}
+                                  description: {type: string}
+                                  validUntil: {type: string}
   container:
     image: hashicorp/http-echo:1.0.0
     args:
