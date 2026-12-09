@@ -30,4 +30,4 @@ spec:
         appPath: "/src"
       docker:
         context: "/src/business-portal"
-        filePath: "/src/business-portal/Dockerfile"
+        filePath: "/src/business-portal/Containerfile"
