@@ -1,0 +1,17 @@
+# promotions — the storefront's promotions API. Answers the active promotion
+# codes the frontend banner and the checkout flow can apply. Serves a fixed
+# catalogue from a published image (no build), so it is up as soon as the
+# image is pulled. HTTP on 8080, public: it is the one storefront service
+# with a REST surface, which is why the API-management trait goes here.
+apiVersion: openchoreo.dev/v1alpha1
+kind: Component
+metadata:
+  name: promotions
+  namespace: boutique
+spec:
+  owner:
+    projectName: storefront
+  componentType:
+    kind: ClusterComponentType
+    name: deployment/service
+  autoDeploy: true
