@@ -6,10 +6,9 @@ metadata:
 spec:
   owner:
     projectName: notifications
-  # Moved onto the platform's hardened service type (readiness probe built in).
   componentType:
-    kind: ComponentType
-    name: deployment/service-hardened
+    kind: ClusterComponentType
+    name: deployment/service
   autoDeploy: true
   # Built from source, not a published tag. ClusterWorkflow rather than a namespaced
   # Workflow because this org unit uses the company-wide planes, which keeps every
