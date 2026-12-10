@@ -2,8 +2,8 @@
 #
 # Same as ClusterComponentType deployment/service (copied from the live object on
 # 2026-12-10), plus the platform standard every service is expected to meet:
-# (was: a readiness probe on GET /healthz, port 8080, hard-coded. Removed: the type
-# cannot know the port; teams attach the health-probes trait with their own port.)
+# a readiness probe on GET /healthz, port 8080. Teams no longer need to attach the
+# health-probes trait and get the port wrong; the type does it for them.
 #
 # Reference it as:
 #   componentType:
@@ -112,6 +112,13 @@ spec:
                     ${has(workload.container.args) ? workload.container.args : oc_omit()}
                   env: ${dependencies.toContainerEnvs()}
                   envFrom: ${configurations.toContainerEnvFrom()}
+                  readinessProbe:
+                    httpGet:
+                      path: /healthz
+                      port: 8080
+                    initialDelaySeconds: 5
+                    periodSeconds: 5
+                    failureThreshold: 3
                   resources:
                     limits:
                       cpu: ${environmentConfigs.resources.limits.cpu}
