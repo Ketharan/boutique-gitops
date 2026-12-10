@@ -4,3 +4,4 @@ resources:
 - environments.yaml
 - pipeline.yaml
 - corporate.yaml
+- component-type-service-hardened.yaml
